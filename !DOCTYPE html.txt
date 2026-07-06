@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti Fernanda ❤️</title>
+    <!-- Fuente bonita de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ff477e;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .foto-container {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px dashed #ff758f;
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carta {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a4a4a;
+            text-align: left;
+            margin-bottom: 20px;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .pregunta {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff477e;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-si {
+            background-color: #47a124;
+            color: white;
+            box-shadow: 0 4px 10px rgba(71, 161, 36, 0.3);
+        }
+
+        #btn-no {
+            background-color: #ff477e;
+            color: white;
+            position: absolute;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Pantalla final de éxito */
+        .oculto {
+            display: none !important;
+        }
+
+        .exito h1 {
+            font-size: 32px;
+            animation: latido 1s infinite alternate;
+        }
+
+        @keyframes latido {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="pantalla-propuesta">
+        <h1>Para ti Fernanda, mi amor ❤️</h1>
+        
+        <div class="foto-container">
+            <!-- Reemplaza "foto-fernanda.jpg" por el nombre de tu imagen real -->
+            <img src="assets/foto-fernanda.jpg" alt="Nosotros">
+        </div>
+
+        <div class="carta">
+            <p>Hola, Fersita. Te escribo esto porque de verdad te quiero mucho y me importas un montón. Gracias al tiempo que hemos podido hablar, te he ido conociendo cada día más y te convertiste en alguien muy importante para mí.</p>
+            <br>
+            <p>Desde aquella vez que nos acercamos más en la jornada, no pensé que terminaría aquí contigo, la verdad, pero me alegra muchísimo que hayamos construido este lindo vínculo. Así como tú opinas, yo más que opinar afirmo que eres hermosa. Pero eso no fue lo único que me enamoró; no sé cómo explicarlo, pero siempre te he dicho que tu forma de ser tan sencilla me encantó, con lo rarita que eres a veces y tus factores (lo friki, jeje).</p>
+            <br>
+            <p>Te quiero muchísimo y es hermoso saber que este cariño es recíproco, porque siempre me lo dices de la manera más sincera. Se me quedan cortas las palabras para decirte cuánto te amo. Genuinamente me gustas tal como eres, Fernanda, y quiero poder apoyarte y estar a tu lado en lo que sea. Te amo.</p>
+            <br>
+            <p><strong>Con cariño, Joaquin.</strong></p>
+        </div>
+
+        <p class="pregunta">¿Quieres ser mi polola? 🥺👉👈</p>
+
+        <div class="botones">
+            <button id="btn-si">¡SÍ!</button>
+            <button id="btn-no">NO</button>
+        </div>
+    </div>
+
+    <!-- Pantalla que sale al decir que SÍ -->
+    <div class="container oculto" id="pantalla-exito">
+        <div class="exito">
+            <h1>¡SABÍA QUE DIRÍAS QUE SÍ! 💖🎉</h1>
+            <p style="margin-top: 15px; font-size: 18px; color: #4a4a4a;">Hoy empieza lo mejor de nuestras vidas. ¡Te amo!</p>
+            <span style="font-size: 50px; display: block; margin-top: 15px;">👩‍❤️‍👨✨</span>
+        </div>
+    </div>
+
+    <!-- Audio de fondo escondido (Cambia 'cancion.mp3' por tu tema favorito) -->
+    <audio id="musica" src="assets/cancion.mp3" loop></audio>
+
+    <!-- Librería externa para el Confeti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const propuesta = document.getElementById('pantalla-propuesta');
+        const exito = document.getElementById('pantalla-exito');
+        const musica = document.getElementById('musica');
+
+        // 1. Lógica del botón NO (Se escapa al pasar el dedo o mouse)
+        function moverBotonNo() {
+            // Dimensiones de la pantalla del contenedor de botones
+            const contenedor = document.querySelector('.botones');
+            const containerWidth = contenedor.clientWidth - btnNo.clientWidth;
+            const containerHeight = 300; // Le damos margen vertical para que se mueva más lejos
+
+            // Generar posiciones aleatorias
+            const randomX = Math.floor(Math.random() * containerWidth);
+            const randomY = Math.floor(Math.random() * containerHeight) - 150; // Permite subir y bajar
+
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        }
+
+        btnNo.addEventListener('mouseover', moverBotonNo);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita clics fantasmas en móvil
+            moverBotonNo();
+        });
+
+        // 2. Lógica del botón SÍ (¡Confeti, música y felicidad!)
+        btnSi.addEventListener('click', () => {
+            // Ocultar propuesta y mostrar éxito
+            propuesta.classList.add('oculto');
+            exito.classList.remove('oculto');
+
+            // Prender la música 🎵
+            musica.play().catch(error => console.log("Falta interacción previa para audio:", error));
+
+            // Lanzar ráfagas de confeti continuo por 3 segundos 🎉
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+    </script>
+</body>
+</html>
